@@ -1,5 +1,9 @@
 # History
 
+## 6.0.0
+
+- 2026-11-14: ⚠️ upgraded to .NET 11.
+
 ## 5.0.0
 
 - 2026-10-29: upgraded to NET 10.
