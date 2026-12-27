@@ -1,6 +1,7 @@
 ﻿using Serilog;
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,6 +14,29 @@ namespace Embix
 
     internal static class Program
     {
+        /// <summary>
+        /// Entry point.
+        /// </summary>
+        /// <param name="args">The arguments.</param>
+        /// <summary>
+        /// Shows the console cursor (which may have been hidden by progress
+        /// displays). When the output is redirected (e.g. when run from a
+        /// script) there is no console window, and setting the cursor would
+        /// throw <see cref="IOException"/>: in this case nothing is done.
+        /// </summary>
+        private static void ShowCursor()
+        {
+            if (Console.IsOutputRedirected) return;
+            try
+            {
+                Console.CursorVisible = true;
+            }
+            catch (IOException)
+            {
+                // no console attached: nothing to restore
+            }
+        }
+
         public static int Main(string[] args)
         {
             try
@@ -46,7 +70,7 @@ namespace Embix
                 }).Wait();
 
                 Console.ResetColor();
-                Console.CursorVisible = true;
+                ShowCursor();
                 Console.WriteLine();
                 Console.WriteLine();
 
@@ -64,7 +88,7 @@ namespace Embix
             catch (Exception ex)
             {
                 Debug.WriteLine(ex.ToString());
-                Console.CursorVisible = true;
+                ShowCursor();
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ex.ToString());
                 Console.ResetColor();
