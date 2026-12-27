@@ -1,0 +1,11 @@
+# Projects to publish, one path per line, relative to the repository root.
+# List dependencies first: each project comes after those it depends on.
+# Only the projects listed here are ever packed. Lines with # are comments.
+
+Embix.Core/Embix.Core.csproj
+Embix.MySql/Embix.MySql.csproj
+Embix.PgSql/Embix.PgSql.csproj
+Embix.Plugin.Greek/Embix.Plugin.Greek.csproj
+Embix.Search/Embix.Search.csproj
+Embix.Search.MySql/Embix.Search.MySql.csproj
+Embix.Search.PgSql/Embix.Search.PgSql.csproj

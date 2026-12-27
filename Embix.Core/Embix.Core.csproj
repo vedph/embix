@@ -11,9 +11,6 @@
 		<PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<Version>6.0.0</Version>
-		<AssemblyVersion>6.0.0</AssemblyVersion>
-		<FileVersion>6.0.0</FileVersion>
 		<Nullable>enable</Nullable>
 		<DebugType>portable</DebugType>
 		<DebugSymbols>true</DebugSymbols>
@@ -25,11 +22,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Fusi.Microsoft.Extensions.Configuration.InMemoryJson" Version="6.0.0" />
-		<PackageReference Include="Fusi.Text" Version="8.0.0" />
-		<PackageReference Include="Fusi.Tools" Version="10.0.0" />
-		<PackageReference Include="Fusi.Tools.Config" Version="8.0.4" />
-		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" Version="11.0.100" />
+		<PackageReference Include="Fusi.Microsoft.Extensions.Configuration.InMemoryJson" />
+		<PackageReference Include="Fusi.Text" />
+		<PackageReference Include="Fusi.Tools" />
+		<PackageReference Include="Fusi.Tools.Config" />
+		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
 	</ItemGroup>
 
 </Project>

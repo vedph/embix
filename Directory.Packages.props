@@ -1,0 +1,37 @@
+<Project>
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageVersion Include="embix" Version="$(Version)" />
+		<PackageVersion Include="Embix.Core" Version="$(Version)" />
+		<PackageVersion Include="Embix.MySql" Version="$(Version)" />
+		<PackageVersion Include="Embix.PgSql" Version="$(Version)" />
+		<PackageVersion Include="Embix.Plugin.Greek" Version="$(Version)" />
+		<PackageVersion Include="Embix.Search" Version="$(Version)" />
+		<PackageVersion Include="Embix.Search.MySql" Version="$(Version)" />
+		<PackageVersion Include="Embix.Search.PgSql" Version="$(Version)" />
+
+		<!-- External dependencies for all packages -->
+		<PackageVersion Include="coverlet.collector" Version="10.1.1"/>
+		<PackageVersion Include="Fusi.Microsoft.Extensions.Configuration.InMemoryJson" Version="6.0.1" />
+		<PackageVersion Include="Fusi.Text" Version="8.0.3" />
+		<PackageVersion Include="Fusi.Tools" Version="10.0.1" />
+		<PackageVersion Include="Fusi.Tools.Config" Version="8.0.4" />
+		<PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+		<PackageVersion Include="Microsoft.Extensions.CommandLineUtils" Version="1.1.1" />
+		<PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+		<PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+		<PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+		<PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+		<PackageVersion Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" Version="11.0.101" />
+		<PackageVersion Include="MySql.Data" Version="26.10.0" />
+		<PackageVersion Include="Npgsql" Version="11.0.0" />
+		<PackageVersion Include="Proteus.Core" Version="16.0.4" />
+		<PackageVersion Include="Serilog" Version="4.4.2" />
+		<PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
+		<PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+		<PackageVersion Include="ShellProgressBar" Version="5.2.0" />
+		<PackageVersion Include="xunit.v3" Version="4.0.4" />
+	</ItemGroup>
+</Project>

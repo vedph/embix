@@ -11,9 +11,6 @@
 		<Authors>Daniele Fusi</Authors>
 		<Company>Fusi</Company>
 		<Product>Embix</Product>
-		<AssemblyVersion>6.0.0</AssemblyVersion>
-		<Version>6.0.0</Version>
-		<FileVersion>6.0.0</FileVersion>
 		<Nullable>enable</Nullable>
 		<DebugType>portable</DebugType>
 		<DebugSymbols>true</DebugSymbols>
@@ -25,7 +22,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Fusi.Tools" Version="10.0.0" />
-		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" Version="11.0.100" />
+		<PackageReference Include="Fusi.Tools" />
+		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
 	</ItemGroup>
 </Project>

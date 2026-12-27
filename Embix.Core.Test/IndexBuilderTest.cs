@@ -83,7 +83,7 @@ public sealed class IndexBuilderTest
         using (IndexBuilder builder = CreateBuilder(db,
             GetProfileJson(GetPlaceDocument())))
         {
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(
@@ -105,7 +105,8 @@ public sealed class IndexBuilderTest
         using (IndexBuilder builder = CreateBuilder(db, GetProfileJson(
             GetPlaceDocument(multipliers: "{ \"*\": \"rev\" }"))))
         {
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place",
+                TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(
@@ -128,7 +129,7 @@ public sealed class IndexBuilderTest
         using SqliteTestDb db = CreateDb(["Alpha Beta"]);
         using (IndexBuilder builder = CreateBuilder(db, GetProfileJson(doc)))
         {
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(["Alpha Beta|plttl|1|||"], GetOccurrences(db));
@@ -165,7 +166,7 @@ public sealed class IndexBuilderTest
         {
             builder.PartitionCount = partitions;
             builder.MinPartitionSize = 10;
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
 
         // FKs are enforced by SQLite, so occurrences were written after tokens
@@ -197,7 +198,7 @@ public sealed class IndexBuilderTest
         {
             builder.PartitionCount = 8;
             builder.MinPartitionSize = 1;
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(400, db.Scalar("SELECT COUNT(*) FROM eix_occurrence"));
@@ -218,7 +219,7 @@ public sealed class IndexBuilderTest
         builder.MinPartitionSize = 1;
 
         await Assert.ThrowsAsync<Microsoft.Data.Sqlite.SqliteException>(
-            () => builder.BuildAsync("place"));
+            () => builder.BuildAsync("place", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -233,8 +234,9 @@ public sealed class IndexBuilderTest
         builder.MinPartitionSize = 1;
 
         // the reader would block on the full channel if not cancelled
-        Task build = builder.BuildAsync("place");
-        Assert.Same(build, await Task.WhenAny(build, Task.Delay(30000)));
+        Task build = builder.BuildAsync("place", TestContext.Current.CancellationToken);
+        Assert.Same(build, await Task.WhenAny(build, Task.Delay(30000,
+            TestContext.Current.CancellationToken)));
         await Assert.ThrowsAsync<InvalidOperationException>(() => build);
     }
 
@@ -260,7 +262,7 @@ public sealed class IndexBuilderTest
             builder.PartitionCount = 4;
             builder.MinPartitionSize = 1;
             builder.RecordLimit = 15;
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(15, db.Scalar("SELECT COUNT(*) FROM eix_occurrence"));
@@ -275,7 +277,7 @@ public sealed class IndexBuilderTest
         using (IndexBuilder builder = CreateBuilder(db,
             GetProfileJson(GetPlaceDocument())))
         {
-            await builder.BuildAsync("place");
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken);
         }
         Assert.Equal(0, db.Scalar("SELECT COUNT(*) FROM eix_occurrence"));
     }
@@ -301,7 +303,7 @@ public sealed class IndexBuilderTest
             GetProfileJson(GetPlaceDocument()));
 
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => builder.BuildAsync("not-existing"));
+            () => builder.BuildAsync("not-existing", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -312,7 +314,7 @@ public sealed class IndexBuilderTest
         using (IndexBuilder builder = CreateBuilder(db,
             GetProfileJson(GetPlaceDocument())))
         {
-            await builder.BuildAsync("place", default,
+            await builder.BuildAsync("place", TestContext.Current.CancellationToken,
                 new SyncProgress(r => { lock (reports) reports.Add(r); }));
         }
         lock (reports)
@@ -357,7 +359,7 @@ public sealed class IndexBuilderTest
             foreach (DocumentDefinition doc in factory.Profile.GetDocuments())
             {
                 using IndexBuilder builder = factory.GetBuilder(null, null);
-                await builder.BuildAsync(doc.Id!);
+                await builder.BuildAsync(doc.Id!, TestContext.Current.CancellationToken);
             }
         }
 
